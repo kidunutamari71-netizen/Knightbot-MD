@@ -613,7 +613,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
                     tictactoeMove(sock, chatId, senderId, position);
                 }
                 break;
-            case userMessage === '.topmembers':
+            case userMessage === '.topmembers' || userMessage === '.rank':
                 topMembers(sock, chatId, isGroup);
                 break;
             case userMessage.startsWith('.hangman'):
