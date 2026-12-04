@@ -40,9 +40,9 @@ function topMembers(sock, chatId, isGroup) {
     const messageCounts = loadMessageCounts();
     const groupCounts = messageCounts[chatId] || {};
 
-    const sortedMembers = Object.entries(groupCounts)
+ let message = '🏆 TOP 10 CHAT RANKING 🏆\n\n';
         .sort(([, a], [, b]) => b - a)
-        .slice(0, 5); // Get top 5 members
+        ..slice(0, 10); // Get top 10 members
 
     if (sortedMembers.length === 0) {
         sock.sendMessage(chatId, { text: 'No message activity recorded yet.' });
